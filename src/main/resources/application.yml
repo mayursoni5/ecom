@@ -1,12 +1,48 @@
 spring:
   application:
     name: ecom-application
-  h2:
-    console:
-      enabled: true
   datasource:
-    url: jdbc:h2:mem:test
+    url: jdbc:postgresql://localhost:5432/ecomdb
+    username: admin
+    password: admin
   jpa:
+    database: POSTGRESQL
     show-sql: true
     hibernate:
-      ddl-auto: create
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+#  h2:
+#    console:
+#      enabled: true
+#  datasource:
+#    url: jdbc:h2:mem:test
+#  jpa:
+#    show-sql: true
+#    hibernate:
+#      ddl-auto: create
+
+
+management:
+  endpoints:
+    web:
+       exposure:
+         include: beans, health
+
+  endpoint:
+    health:
+      show-details: always
+    shutdown:
+      enabled: true
+
+
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: EComApp
+    description: App built by me
+    version: 1
+
